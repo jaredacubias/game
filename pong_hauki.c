@@ -48,6 +48,7 @@ void printBoard(int board[]);
 void getPossibleMoves(int board[], int player, int possibleMoves[]);
 void printPossibleMoves(int boardPosition, int player);
 void printRules();
+void clearInputBuffer();
 
 
 int main()
@@ -102,8 +103,12 @@ int main()
                 {
                     int move = -1;
                     printf("Enter a move to make: ");
-                    scanf("%d", &move);
-                    if (move <= 0 || move > totalMoves) 
+                    if (scanf("%d", &move) != 1) 
+                    {
+                        printf("That is not a valid move.\n");
+                        clearInputBuffer();
+                    }
+                    else if ((move <= 0 ) || move > totalMoves) 
                     {
                         printf("That is not a valid move.\n");
                     }
@@ -243,4 +248,10 @@ void printPossibleMoves(int boardPosition, int player)
             break;
     }
     printf("You can move the %s%s piece%s.\n", color, positionString, CRESET);
+}
+
+void clearInputBuffer()
+{
+    int c;
+    while ((c = getchar()) != '\n' && c != EOF);
 }
